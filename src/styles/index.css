@@ -1,0 +1,222 @@
+/* ==========================================================
+   📦 ENHANCED FILE: index.css
+   🔖 DESCRIPTION:
+   Global styles, Tailwind directives, and custom CSS layers.
+   Includes creative features like animated gradient text,
+   pulsing glow effects, glassmorphism, and a custom scrollbar.
+   ========================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #2cc839;
+    --color-accent: #c8ab29;
+    --color-dark: #0a0a0a;
+    --color-light: #ffffff;
+    --color-surface: #f8fafc;
+    --color-surface-dark: #1a1d29; /* Now used in dark glass */
+    
+    /* NEW: Shadow Definitions */
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 0 15px rgba(44, 200, 57, 0.4);
+    --shadow-glow-accent: 0 0 15px rgba(200, 171, 41, 0.4);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(44, 200, 57, 0.3);
+    color: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2cc839;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1fa32e;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-xl border border-white/10;
+  }
+
+  /* ENHANCED: Animated Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 via-accent-500 to-primary-600;
+    background-size: 200% 200%;
+    animation: gradient-xy 4s ease infinite;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(var(--bg-angle, 135deg), #2cc839, #c8ab29);
+    padding: 1px;
+    border-radius: inherit;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold rounded-xl
+           hover:shadow-glow transition-all duration-300 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-accent {
+    @apply px-6 py-3 bg-gradient-to-r from-accent-500 to-accent-600 text-white font-semibold rounded-xl
+           hover:shadow-glow-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 
+           bg-white dark:bg-dark-900 text-gray-900 dark:text-white
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-20;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* NEW: Hide Scrollbar Utility */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .animate-gradient {
+    background-size: 400% 400%;
+    animation: gradient-xy 15s ease infinite;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* NEW: Gradient XY Animation for moving gradient text */
+@keyframes gradient-xy {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Dark mode specific */
+.dark .glass-card {
+  background: rgba(26, 29, 41, 0.85); /* Uses --color-surface-dark alpha */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); /* Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.light .glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); /* Safari support */
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+.shadow-glow:hover {
+  box-shadow: 0 0 25px rgba(44, 200, 57, 0.6);
+}
+.shadow-glow-accent {
+  box-shadow: var(--shadow-glow-accent);
+}
+.shadow-glow-accent:hover {
+  box-shadow: 0 0 25px rgba(200, 171, 41, 0.6);
+}
+
+/* Apply to buttons and cards on hover */
+.dark .card-hover:hover,
+.dark .btn-primary:hover,
+.dark button:hover {
+  box-shadow: 0 0 12px rgba(44, 200, 57, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container-padding {
+    @apply px-4;
+  }
+  h1 {
+    @apply text-3xl;
+  }
+  h2 {
+    @apply text-2xl;
+  }
+}
